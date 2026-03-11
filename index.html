@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bali's Travel Stories - Riding Waves & Sharing Tales</title>
+    <style>
+        /* Skip Link - Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--ocean-blue);
+            color: var(--white);
+            padding: 8px 16px;
+            z-index: 10000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 0 0 4px 0;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--sand);
+            outline-offset: 2px;
+        }
+
+        /* Enhanced Focus Styles - Accessibility */
+        *:focus {
+            outline: 3px solid var(--sand);
+            outline-offset: 2px;
+        }
+
+        *:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--sand);
+            outline-offset: 2px;
+        }
+
+        .btn:focus-visible,
+        .privacy-option:focus-within,
+        .theme-card:focus-within {
+            outline: 3px solid var(--sand);
+            outline-offset: 3px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --ocean-blue: #0077b6;
+            --light-blue: #00b4d8;
+            --sand: #f4a261;
+            --light-sand: #fefae0;
+            --dark-text: #2d3436;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-sand) 0%, #e9f5f9 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--ocean-blue), var(--light-blue));
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,119,182,0.7), rgba(0,180,216,0.5)),
+                        url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=1920') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--sand);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(244,162,97,0.4);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--ocean-blue);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--sand);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: #636e72;
+            margin-bottom: 1rem;
+        }
+
+        .step-example {
+            background: var(--light-sand);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--sand);
+        }
+
+        .about {
+            background: var(--white);
+            padding: 5rem 2rem;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--ocean-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .blog-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-blue), var(--ocean-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            color: var(--sand);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            color: var(--ocean-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-excerpt {
+            color: #636e72;
+            margin-bottom: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #636e72;
+            background: none;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .privacy-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .privacy-option {
+            flex: 1;
+            min-width: 200px;
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .privacy-option:hover {
+            border-color: var(--light-blue);
+        }
+
+        .privacy-option.active {
+            border-color: var(--ocean-blue);
+            background: rgba(0,119,182,0.1);
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .theme-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .theme-card:hover {
+            transform: scale(1.02);
+        }
+
+        .theme-card.active {
+            border-color: var(--ocean-blue);
+        }
+
+        .theme-preview {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .theme-info {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .email-confirm {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px dashed #f39c12;
+        }
+
+        .email-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .launch-container {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            border-radius: 20px;
+            color: var(--white);
+        }
+
+        .launch-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--sand);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 5px solid #27ae60;
+        }
+
+        .notification.info {
+            border-left: 5px solid var(--ocean-blue);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .about-content { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header role="banner">
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="#" class="logo">🏄 Bali Surf Stories</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#signup" onclick="openModal()">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="main-content">
+        <section class="hero" id="home" role="region" aria-label="Hero section">
+            <h1>Bali's Travel Stories</h1>
+            <p>Riding Waves & Sharing Tales from the North</p>
+            <a href="#steps" class="btn btn-primary">Start Your Journey</a>
+        </section>
+
+        <!-- Steps Section -->
+        <section class="section" id="steps">
+            <h2 class="section-title">How to Create Your Travel Blog</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Sign Up for WordPress</h3>
+                    <p>Create your account on WordPress.com to start building your website.</p>
+                    <div class="step-example">
+                        <strong>Example:</strong><br>
+                        Email: your@email.com<br>
+                        Username: bali_surfer<br>
+                        Free domain: bali-surf-stories.wordpress.com
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Set Up Your Site</h3>
+                    <p>Customize your site name, tagline, and language settings.</p>
+                    <div class="step-example">
+                        <strong>Example:</strong><br>
+                        Site name: "Bali's Travel Stories"<br>
+                        Tagline: "Riding Waves & Sharing Tales from the North"
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Update Your Home Page</h3>
+                    <p>Customize your home page with a banner, about section, and featured content.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Confirm Your Email</h3>
+                    <p>Verify your email address to publish posts and manage your site.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>Create a Static Page</h3>
+                    <p>Design a custom front page instead of showing latest posts.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3>Launch Your Website</h3>
+                    <p>Make your site live and accessible to everyone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theme Section -->
+        <section class="section" style="background: var(--white);">
+            <h2 class="section-title">Choose Your Theme</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #636e72;">Select a theme that matches your style</p>
+            <div class="theme-grid">
+                <div class="theme-card active" onclick="selectTheme(this)" role="button" tabindex="0">
+                    <div class="theme-preview" style="background: linear-gradient(135deg, #0077b6, #00b4d8);">Astra</div>
+                    <div class="theme-info">
+                        <h4>Astra</h4>
+                        <p>Clean & Mobile-Friendly</p>
+                    </div>
+                </div>
+                <div class="theme-card" onclick="selectTheme(this)" role="button" tabindex="0">
+                    <div class="theme-preview" style="background: linear-gradient(135deg, #f4a261, #e76f51);">Sunset</div>
+                    <div class="theme-info">
+                        <h4>Sunset</h4>
+                        <p>Warm & Inviting</p>
+                    </div>
+                </div>
+                <div class="theme-card" onclick="selectTheme(this)" role="button" tabindex="0">
+                    <div class="theme-preview" style="background: linear-gradient(135deg, #2d3436, #636e72);">Ocean</div>
+                    <div class="theme-info">
+                        <h4>Ocean</h4>
+                        <p>Deep & Professional</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Section -->
+        <section class="section">
+            <h2 class="section-title">Set Blog Privacy</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #636e72;">Choose who can see your blog</p>
+            <div class="privacy-options">
+                <label class="privacy-option active" onclick="selectPrivacy(this)">
+                    <input type="radio" name="privacy" value="public" checked>
+                    <div style="font-size: 2rem;">🌍</div>
+                    <h4>Public</h4>
+                    <p>Visible to everyone, including search engines</p>
+                </label>
+                <label class="privacy-option" onclick="selectPrivacy(this)">
+                    <input type="radio" name="privacy" value="hidden">
+                    <div style="font-size: 2rem;">🔒</div>
+                    <h4>Hidden</h4>
+                    <p>Only visible to you</p>
+                </label>
+                <label class="privacy-option" onclick="selectPrivacy(this)">
+                    <input type="radio" name="privacy" value="private">
+                    <div style="font-size: 2rem;">👥</div>
+                    <h4>Private</h4>
+                    <p>Only specific people can view</p>
+                </label>
+            </div>
+        </section>
+
+        <!-- Email Confirmation Demo -->
+        <section class="section" style="background: var(--white);">
+            <h2 class="section-title">Confirm Your Email</h2>
+            <div class="email-confirm">
+                <div class="email-icon">📧</div>
+                <h3>Check Your Inbox!</h3>
+                <p>We've sent a verification link to your email.</p>
+                <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="confirmEmail()">Simulate Email Confirmation</button>
+            </div>
+        </section>
+
+        <!-- Launch Section -->
+        <section class="section">
+            <div class="launch-container">
+                <div class="launch-icon">🚀</div>
+                <h2>Ready to Launch?</h2>
+                <p style="margin: 1rem 0 2rem; font-size: 1.1rem;">Make your travel blog live and share your stories with the world!</p>
+                <button class="btn" style="background: var(--white); color: var(--ocean-blue);" onclick="launchSite()">Launch Site</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Hi, I'm Mariane! 🌊</h2>
+                    <p style="margin-bottom: 1rem;">Local surfer and writer sharing Bali's best spots!</p>
+                    <p style="color: #636e72; margin-bottom: 1.5rem;">I've been surfing the beautiful waves of Bali for over 10 years. This blog is my way of sharing the hidden gems, surf spots, local culture, and amazing experiences I've discovered along the way.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800" alt="Surfer at Bali Beach">
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="section" id="blog">
+            <h2 class="section-title">Latest Stories</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">🏄</div>
+                    <div class="blog-content">
+                        <div class="blog-date">December 15, 2024</div>
+                        <h3 class="blog-title">My First Surf Lesson at BALI Beach</h3>
+                        <p class="blog-excerpt">Last weekend, I took my first surf lesson with Kiko's Surf School... Here's what I learned!</p>
+                        <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Read More</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">🌅</div>
+                    <div class="blog-content">
+                        <div class="blog-date">December 10, 2024</div>
+                        <h3 class="blog-title">Top 5 Sunset Spots in Bali</h3>
+                        <p class="blog-excerpt">Discover the most breathtaking sunset locations that every surfer should visit...</p>
+                        <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Read More</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">🐢</div>
+                    <div class="blog-content">
+                        <div class="blog-date">December 5, 2024</div>
+                        <h3 class="blog-title">Surfing with Sea Turtles</h3>
+                        <p class="blog-excerpt">An unforgettable morning session where I shared the water with sea turtles...</p>
+                        <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sign Up Modal -->
+    <div class="modal" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close dialog">&times;</button>
+            <h2 id="modalTitle" style="text-align: center; color: var(--ocean-blue); margin-bottom: 2rem;">Create Your Account</h2>
+            
+            <!-- Google Sign In Button -->
+            <button type="button" class="btn" onclick="signInWithGoogle()" style="width: 100%; background: #4285f4; color: white; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285f4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34a853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#fbbc05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#ea4335"/>
+                </svg>
+                Sign in with Google
+            </button>
+            
+            <div style="text-align: center; margin: 1rem 0; color: #636e72;">or sign up with email</div>
+            
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="your_username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="domain">Choose Your Free Domain</label>
+                    <input type="text" id="domain" placeholder="yourblogname" required>
+                    <small style="color: #636e72;">.wordpress.com</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Start Your Website</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" role="alert" aria-live="polite">
+        <h4 id="notificationTitle"></h4>
+        <p id="notificationMessage"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#blog">Blog</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <p>© 2024 Bali's Travel Stories. Built with WordPress.</p>
+        <p style="margin-top: 1rem; color: #636e72;">Note: For the latest instructions, refer to WordPress' official tutorials.</p>
+    </footer>
+
+    <script>
+        // Google Sign In function
+        function signInWithGoogle() {
+            // In a real implementation, this would redirect to Google OAuth
+            // For demo purposes, we'll show a notification
+            showNotification('Google Sign-In', 'In a production environment, this would redirect to Google for authentication.', 'info');
+            closeModal();
+        }
+
+        // Modal Functions
+        function openModal() {
+            document.getElementById('signupModal').classList.add('active');
+            const modal = document.getElementById('signupModal');
+            const closeBtn = modal.querySelector('.modal-close');
+            setTimeout(() => closeBtn.focus(), 100);
+            document.addEventListener('keydown', trapModalFocus);
+        }
+
+        function closeModal() {
+            document.getElementById('signupModal').classList.remove('active');
+            document.removeEventListener('keydown', trapModalFocus);
+            const trigger = document.querySelector('a[href="#signup"]');
+            if (trigger) trigger.focus();
+        }
+
+        // Trap focus within modal for accessibility
+        function trapModalFocus(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                return;
+            }
+            
+            const modal = document.getElementById('signupModal');
+            const focusableElements = modal.querySelectorAll(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstElement) {
+                        e.preventDefault();
+                        lastElement.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastElement) {
+                        e.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('signupModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Handle Signup
+        function handleSignup(e) {
+            e.preventDefault();
+            closeModal();
+            showNotification('Account Created! 🎉', 'Welcome to WordPress! Check your email to confirm your account.', 'success');
+        }
+
+        // Theme Selection
+        function selectTheme(card) {
+            document.querySelectorAll('.theme-card').forEach(t => t.classList.remove('active'));
+            card.classList.add('active');
+            showNotification('Theme Selected!', 'The Astra theme has been activated with ocean blue colors.', 'info');
+        }
+
+        // Privacy Selection
+        function selectPrivacy(option) {
+            document.querySelectorAll('.privacy-option').forEach(p => p.classList.remove('active'));
+            option.classList.add('active');
+            const value = option.querySelector('input').value;
+            const messages = {
+                'public': 'Your site is now visible to everyone, including search engines!',
+                'hidden': 'Your site is now hidden from search engines.',
+                'private': 'Your site is now private. Only invited people can view.'
+            };
+            showNotification('Privacy Updated', messages[value], 'info');
+        }
+
+        // Email Confirmation
+        function confirmEmail() {
+            showNotification('Email Confirmed! ✅', 'Your email has been verified. You can now publish posts and manage your site!', 'success');
+        }
+
+        // Launch Site
+        function launchSite() {
+            showNotification('🎉 Congratulations!', 'Your website is now LIVE! Share your domain with the world!', 'success');
+        }
+
+        // Notification Function
+        function showNotification(title, message, type) {
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notificationTitle');
+            const notificationMessage = document.getElementById('notificationMessage');
+
+            notification.className = 'notification ' + type;
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add scroll animation
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
